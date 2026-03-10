@@ -1,0 +1,28 @@
+cohort	final_ancestry	case_status	n_samples
+SPARK	AFR	case	3946
+SPARK	AFR	control	4507
+SPARK	AFR		78
+SPARK	AMR	case	5173
+SPARK	AMR	control	6996
+SPARK	AMR		96
+SPARK	EAS	case	736
+SPARK	EAS	control	1462
+SPARK	EAS		1
+SPARK	EUR	case	30898
+SPARK	EUR	control	45938
+SPARK	EUR		540
+SPARK	SAS	case	782
+SPARK	SAS	control	1352
+SPARK	SAS		7
+SPARK		case	2715
+SPARK		control	7121
+SSC	AFR	case	143
+SSC	AFR	control	376
+SSC	AMR	case	204
+SSC	AMR	control	524
+SSC	EAS	case	61
+SSC	EAS	control	211
+SSC	EUR	case	1955
+SSC	EUR	control	5519
+SSC	SAS	case	57
+SSC	SAS	control	159

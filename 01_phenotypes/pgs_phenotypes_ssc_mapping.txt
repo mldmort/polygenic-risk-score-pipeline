@@ -1,0 +1,55 @@
+PGS Phenotypes vs SSC Phenotype Data
+======================================
+Generated: 2026-02-24
+Source: /expanse/projects/sebat1/s3/data/sebat/pgs_pipeline/output/weights/
+SSC data: SSC_Version_15_Phenotype_Data_Set_9
+
+Notes on match quality:
+  yes      = direct or near-direct variable available in Proband Data
+  indirect = related construct available but not a direct measure
+  weak     = only family history or tangential fields
+  no       = not collected or only false-positive matches
+
++------------------------------+---------+------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------+
+| PGS Phenotype                | Found   | SSC File(s)                              | SSC Variable(s)                                                     | Notes                                                    |
++------------------------------+---------+------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------+
+| asd_ipsych_dbs               | yes     | Proband/ssc_diagnosis.csv                | q1a_autism_spectrum_dx, q1_autism_spectrum, q1b_certainty_autism    | ASD diagnosis with certainty rating                      |
+| iq_2018                      | yes     | Proband/wasi.csv                         | full_4_scale, full_4_scale_composite                                | Full-scale IQ from WASI                                  |
+|                              |         | Proband/wisc_iv.csv                      | full_scale, full_scale_composite                                    | Full-scale IQ from WISC-IV                               |
+|                              |         | Proband/ssc_core_descriptive.csv         | ssc_diagnosis_full_scale_iq                                         | Harmonized full-scale IQ                                 |
+| height_2022                  | yes     | Proband/ssc_hwhc.csv                     | height                                                              | Continuous height measurement                            |
+|                              |         | Proband/ssc_commonly_used.csv            | height                                                              |                                                          |
+| bmi_2018                     | yes     | Proband/ssc_hwhc.csv                     | bmi                                                                 | Continuous BMI measurement                               |
+|                              |         | Proband/ssc_commonly_used.csv            | bmi                                                                 |                                                          |
+| adhd_2022                    | indirect| Proband/abc.csv                          | subscale_iv_hyperactivity                                           | ABC hyperactivity subscale; no direct ADHD diagnosis     |
+|                              |         | Proband/medhx_fam_psychiatric1.csv       | attention_deficit_mat/pat                                           | Family history of ADHD only                              |
+|                              |         | IAN Followup/ssc_follow_up_medhx.csv     | adhd                                                                | Direct ADHD dx in IAN followup subset only               |
+| mdd_2025                     | indirect| Proband/cbcl_6_18.csv                    | anxious_depressed_total, anxious_depressed_t_score                  | CBCL anxious/depressed subscale; no direct MDD diagnosis |
+|                              |         | Mother/fhi_subject.csv                   | q39_depression_childhood, q72_depression_adult                      | Parental depression self-report                          |
+|                              |         | IAN Followup/asd_dx_med_hx.csv          | depression, depression_diagnosis_age                                | Direct depression dx in IAN followup subset only         |
+| bip_2024                     | weak    | Proband/medhx_fam_psychiatric2.csv       | bipolar_disorder_mat/pat                                            | Family history only in Proband Data                      |
+|                              |         | IAN Followup/asd_dx_med_hx.csv          | bipolar_disorder, bipolar_diagnosis_age                             | Direct bipolar dx in IAN followup subset only            |
+| scz_2022                     | weak    | Proband/medhx_fam_psychiatric1.csv       | schizophrenia_mat/pat                                               | Family history only in Proband Data                      |
+|                              |         | IAN Followup/asd_dx_med_hx.csv          | schizophrenia, schizophrenia_diagnosis_age                          | Direct SCZ dx in IAN followup subset only                |
+| edu_2022                     | weak    | Proband/ssc_background_hx.csv           | currently_attend_education_*                                        | School attendance type only (not years of education)     |
+|                              |         | IAN Followup/ssc_follow_up_eduhx.csv    | level_of_education                                                  | Education level in IAN followup subset only              |
+| drinks_2022                  | weak    | Proband/medhx_mo_meds_substances.csv     | drink, drink_trimester_1/2/3                                        | Maternal drinking during pregnancy only                  |
+| smoking_2022                 | weak    | Proband/medhx_mo_meds_substances.csv     | smoke, smoke_trimester_1/2/3                                        | Maternal smoking during pregnancy only                   |
+|                              |         | Mother/ssc_mo_psuh.csv                   | tobacco_currently, tobacco_past                                     | Parental tobacco use                                     |
+| afb_2018                     | weak    | Proband/medhx_mo_fertility_treatments.csv| first_column_birth_order                                            | Birth order only; age at first birth not collected       |
++------------------------------+---------+------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------+
+| agesmk_2022                  | no      | —                                        | —                                                                   | not collected                                            |
+| cigperday_2022               | no      | —                                        | —                                                                   | not collected                                            |
+| smkces_2022                  | no      | —                                        | —                                                                   | not collected                                            |
+| haircolor_black_2025         | no      | —                                        | —                                                                   | not collected                                            |
+| haircolor_darkbrown_2025     | no      | —                                        | —                                                                   | not collected                                            |
+| no2_2018                     | no      | —                                        | —                                                                   | not collected                                            |
+| pm25_2018                    | no      | —                                        | —                                                                   | not collected                                            |
++------------------------------+---------+------------------------------------------+---------------------------------------------------------------------+----------------------------------------------------------+
+
+Summary: 4 of 19 phenotypes have direct usable equivalents in SSC Proband Data
+         (ASD diagnosis, IQ, height, BMI). 7 more have indirect or weak matches.
+         8 are not collected.
+
+Key difference vs SPARK: SSC has continuous height and BMI measurements (ssc_hwhc.csv),
+which SPARK does not. Both cohorts share IQ and psychiatric diagnoses.

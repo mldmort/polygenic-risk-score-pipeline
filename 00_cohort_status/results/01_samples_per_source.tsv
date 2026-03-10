@@ -1,0 +1,15 @@
+cohort	source	n_samples
+SPARK	spark_imputed_twist_1	17726
+SPARK	spark_imputed_twist_2	17580
+SPARK	spark_imputed_v1_1	4848
+SPARK	spark_imputed_v1_2	4871
+SPARK	spark_imputed_v1_3	4873
+SPARK	spark_imputed_v1_4	4887
+SPARK	spark_imputed_v1_5	4893
+SPARK	spark_imputed_v2_1	7565
+SPARK	spark_imputed_v2_2	7375
+SPARK	spark_imputed_v2_3	7306
+SPARK	spark_imputed_v2_4	7661
+SPARK	spark_imputed_v2_5	7661
+SPARK	spark_wgs	15102
+SSC	ssc	9209

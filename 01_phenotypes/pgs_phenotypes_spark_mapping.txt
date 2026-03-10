@@ -1,0 +1,35 @@
+PGS Phenotypes vs SPARK Data Dictionary
+========================================
+Generated: 2026-02-24
+Source: /expanse/projects/sebat1/s3/data/sebat/pgs_pipeline/output/weights/
+SPARK dict: SPARKDataRelease_2025-07-14_v16 / SPARK Data Dictionary.xlsx
+
++------------------------------+---------+----------------------------------------------+------------------------------------------------------------------+--------------------------------------------------+
+| PGS Phenotype                | Found   | SPARK Tab(s)                                 | SPARK Variable(s)                                                | Notes                                            |
++------------------------------+---------+----------------------------------------------+------------------------------------------------------------------+--------------------------------------------------+
+| adhd_2022                    | yes     | basic_medical_screening                      | behav_adhd                                                       | binary diagnosis flag                            |
+| asd_ipsych_dbs               | yes     | basic_medical_screening                      | asd                                                              | binary diagnosis flag                            |
+| bip_2024                     | yes     | basic_medical_screening                      | mood_bipol                                                       | binary diagnosis flag                            |
+| scz_2022                     | yes     | basic_medical_screening                      | schiz                                                            | binary diagnosis flag                            |
+| mdd_2025                     | yes     | basic_medical_screening                      | mood_dep                                                         | binary diagnosis flag                            |
+| edu_2022                     | yes     | background_history-adult/child; ASR          | highest_level_education; mother/father_highest_education;        | categorical education level                      |
+|                              |         |                                              | child_education_completed                                        |                                                  |
+| drinks_2022                  | yes     | ASR; CBCL6-18                                | q090_drinks_too_much; q002_drinks_alcohol                        | binary/ordinal items; not continuous trait       |
+| smoking_2022                 | yes     | ASR; CBCL6-18                                | q124_used_tobacco; tobacco_raw_score; q099_tobacco               | binary/ordinal items; not continuous trait       |
+| iq_2018                      | yes     | IQ; core_descriptive_variables;              | fsiq_score; fsiq_other; reported_cog_test_score_latest;          | continuous IQ score available                    |
+|                              |         | background_history-child                     | cog_test_score                                                   |                                                  |
+| afb_2018                     | weak    | background_history-adult                     | adult_needs_parity                                               | parity only; age at first birth not collected    |
++------------------------------+---------+----------------------------------------------+------------------------------------------------------------------+--------------------------------------------------+
+| height_2022                  | no      | —                                            | —                                                                | only growth condition flag; no measurement       |
+| bmi_2018                     | no      | —                                            | —                                                                | not collected                                    |
+| agesmk_2022                  | no      | —                                            | —                                                                | not collected                                    |
+| cigperday_2022               | no      | —                                            | —                                                                | not collected                                    |
+| smkces_2022                  | no      | —                                            | —                                                                | not collected                                    |
+| haircolor_black_2025         | no      | —                                            | —                                                                | not collected                                    |
+| haircolor_darkbrown_2025     | no      | —                                            | —                                                                | not collected                                    |
+| no2_2018                     | no      | —                                            | —                                                                | not collected                                    |
+| pm25_2018                    | no      | —                                            | —                                                                | not collected                                    |
++------------------------------+---------+----------------------------------------------+------------------------------------------------------------------+--------------------------------------------------+
+
+Summary: 9 of 19 phenotypes have usable SPARK equivalents (5 psychiatric diagnoses,
+         education, alcohol use, smoking, IQ). The remaining 10 are not collected in SPARK.

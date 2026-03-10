@@ -1,0 +1,148 @@
+# GWAS Summary Statistics Sources
+# COJO format output: SNP  A1  A2  freq  b  se  p  N
+# Raw files location: resources/raw_GWAS/
+# Output location:   02_sumstats/input/
+
+sources:
+
+  # ============================================================================
+  # SCHIZOPHRENIA - PGC3 wave3 (Trubetskoy et al. 2022, Nature)
+  # doi: 10.1038/s41586-022-04434-5
+  # Figshare: https://figshare.com/articles/dataset/scz2022/19426775
+  # ============================================================================
+
+  - id: scz_2022_eur
+    phenotype: Schizophrenia (EUR)
+    publication: "Trubetskoy et al. 2022"
+    doi: "10.1038/s41586-022-04434-5"
+    ancestry: EUR
+    source_type: pgc
+    raw_file: "PGC3_SCZ_wave3.european.autosome.public.v3.vcf.tsv.gz"
+    format: pgc_vcf
+    column_mapping:
+      snp: ID
+      a1: A1
+      a2: A2
+      freq: FCON
+      beta: BETA
+      se: SE
+      p: PVAL
+      n: NEFF
+    beta_is_or: false
+    # nCase=52017, nControl=75889 from file header; NEFF column available per-SNP
+    output_file: "scz_2022_eur.ma"
+
+  - id: scz_2022_afr
+    phenotype: Schizophrenia (AFR/AA)
+    publication: "Trubetskoy et al. 2022"
+    doi: "10.1038/s41586-022-04434-5"
+    ancestry: AFR
+    source_type: pgc
+    raw_file: "PGC3_SCZ_wave3.afram.autosome.public.v3.vcf.tsv.gz"
+    format: pgc_vcf
+    column_mapping:
+      snp: ID
+      a1: A1
+      a2: A2
+      freq: FCON
+      beta: BETA
+      se: SE
+      p: PVAL
+      n: null
+    beta_is_or: false
+    # nCase=5998, nControl=3826 from file header; no NEFF column in file
+    # NEFF = 4 * 5998 * 3826 / (5998 + 3826) = 9345
+    n_override: 9345
+    output_file: "scz_2022_afr.ma"
+
+  - id: scz_2022_eas
+    phenotype: Schizophrenia (EAS)
+    publication: "Trubetskoy et al. 2022"
+    doi: "10.1038/s41586-022-04434-5"
+    ancestry: EAS
+    source_type: pgc
+    raw_file: "PGC3_SCZ_wave3.asian.autosome.public.v3.vcf.tsv.gz"
+    format: pgc_vcf
+    column_mapping:
+      snp: ID
+      a1: A1
+      a2: A2
+      freq: FCON
+      beta: BETA
+      se: SE
+      p: PVAL
+      n: NEFF
+    beta_is_or: false
+    # nCase=12305, nControl=15058 from file header; NEFF column available per-SNP
+    output_file: "scz_2022_eas.ma"
+
+  - id: scz_2022_amr
+    phenotype: Schizophrenia (AMR/Latino)
+    publication: "Trubetskoy et al. 2022"
+    doi: "10.1038/s41586-022-04434-5"
+    ancestry: AMR
+    source_type: pgc
+    raw_file: "PGC3_SCZ_wave3.latino.autosome.public.v3.vcf.tsv.gz"
+    format: pgc_vcf
+    column_mapping:
+      snp: ID
+      a1: A1
+      a2: A2
+      freq: FCON
+      beta: BETA
+      se: SE
+      p: PVAL
+      n: null
+    beta_is_or: false
+    # nCase=1234, nControl=3090 from file header; no NEFF column in file
+    # NEFF = 4 * 1234 * 3090 / (1234 + 3090) = 3529
+    n_override: 3529
+    output_file: "scz_2022_amr.ma"
+
+  - id: scz_2022_primary
+    phenotype: Schizophrenia (primary meta-analysis, all ancestries)
+    publication: "Trubetskoy et al. 2022"
+    doi: "10.1038/s41586-022-04434-5"
+    ancestry: ALL
+    source_type: pgc
+    raw_file: "PGC3_SCZ_wave3.primary.autosome.public.v3.vcf.tsv.gz"
+    format: pgc_vcf
+    column_mapping:
+      snp: ID
+      a1: A1
+      a2: A2
+      freq: FCON
+      beta: BETA
+      se: SE
+      p: PVAL
+      n: NEFFDIV2
+    beta_is_or: false
+    # nCase=71554, nControl=97863; NEFFDIV2 column = NEFF/2, must multiply by 2
+    n_scale: 2
+    output_file: "scz_2022_primary.ma"
+
+  # ============================================================================
+  # SCHIZOPHRENIA - MVP AFR meta-analysis (larger AFR GWAS)
+  # Meta-analysis of MVP + multiple AFR cohorts
+  # NS~26473, NC~6408, NE~19428
+  # ============================================================================
+
+  - id: scz_mvp_afr
+    phenotype: Schizophrenia (AFR, MVP meta)
+    publication: "MVP AFR SCZ meta-analysis"
+    ancestry: AFR
+    source_type: mvp
+    raw_file: "../raw_GWAS_MVP/SCZ_AFR_autosome.tsv.gz"
+    format: standard
+    column_mapping:
+      snp: ID
+      a1: ALT
+      a2: REF
+      freq: AF
+      beta: ES
+      se: SE
+      p: LP
+      n: NE
+    beta_is_or: false
+    p_is_log: true
+    output_file: "scz_mvp_afr.ma"
